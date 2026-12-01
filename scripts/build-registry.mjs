@@ -269,7 +269,7 @@ const UI = {
   },
   button: {
     description:
-      'Buttons with 6px corners in GT Standard Light: a black primary that turns Hope on hover, a Slate secondary, outline, ghost, destructive and link.',
+      'Buttons with 6px corners in GT Standard Light: a Gold Standard primary that turns black on hover, a Slate secondary that turns Hope, outline, ghost, destructive and link.',
     deps: ['@base-ui/react', 'class-variance-authority'],
   },
   'button-group': {

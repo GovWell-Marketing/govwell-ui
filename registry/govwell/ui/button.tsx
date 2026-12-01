@@ -4,17 +4,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 // Buttons in GT Standard Light, with 6px corners (the one rounding the
-// square system allows, besides true circles). The main action is a black block with
-// white type (white with black type in dark mode, so it still shows on the
-// black ground) that turns Hope with black type on hover; the second is a
-// Slate block (white in dark mode). Secondary, outline and ghost share that
-// Hope hover. Sizes follow the site's 50px controls.
+// square system allows, besides true circles). The main action is a Gold
+// Standard (Hope) block with Slate type that turns black on hover (white in
+// dark mode); the second is a Slate block (white in dark mode) that turns
+// Hope on hover. Outline and ghost share that Hope hover. Sizes follow the site's 50px controls.
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center justify-center rounded-[6px] border border-transparent text-base font-light whitespace-nowrap transition-colors outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 aria-invalid:border-error [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: 'bg-secondary text-secondary-foreground hover:bg-hope hover:text-slate aria-expanded:bg-hope aria-expanded:text-slate',
+        default:
+          'bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-hope hover:text-slate aria-expanded:bg-hope aria-expanded:text-slate',
         outline:
           'border-foreground bg-transparent text-foreground hover:border-hope hover:bg-hope hover:text-slate aria-expanded:border-hope aria-expanded:bg-hope aria-expanded:text-slate',

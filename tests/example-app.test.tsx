@@ -159,7 +159,7 @@ describe('sample community portal', () => {
   it('lists the online services and who to call', () => {
     render(<SamplePortal />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('City of Twinsburg, OH');
-    expect(screen.getByRole('heading', { level: 2, name: 'What can we help with?' })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Your question' })).toBeInTheDocument();
     for (const service of [
       'Building Permits',
       'Business Licenses',
@@ -176,8 +176,15 @@ describe('sample community portal', () => {
 
   it('answers a suggested question with a note that nothing is sent', async () => {
     render(<SamplePortal />);
+    // folded until you click into the question box
+    expect(screen.queryByRole('button', { name: 'Look up a record' })).toBeNull();
+    await userEvent.click(screen.getByRole('textbox', { name: 'Your question' }));
+    expect(screen.getByRole('heading', { level: 2, name: 'What can we help with?' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Look up a record' }));
     expect(screen.getByRole('status')).toHaveTextContent('doesn’t send anything');
+    // and folds again when you click away with the box empty
+    await userEvent.click(screen.getByRole('heading', { level: 1 }).closest('section')!.nextElementSibling!);
+    expect(screen.queryByRole('button', { name: 'Look up a record' })).toBeNull();
   });
 });
 
