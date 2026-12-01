@@ -17,9 +17,10 @@ import {
   SendIcon,
 } from './icons';
 
-// Version B of the sample public portal, saved for comparison: the town's
+// Version B of the sample public portal, kept but not published: the town's
 // name over two columns, services on the left and the question box on the
-// right. Open it with ?example=portal-b; Version A, the one in use, is in
+// right. It has no route (it was ?example=portal-b; add it back in
+// src/main.tsx to show it again). Version A, the one in use, is in
 // portal-a.tsx (?example=portal or ?example=portal-a).
 //
 // A sample of a town's public portal on GovWell, laid out like a live one: a
