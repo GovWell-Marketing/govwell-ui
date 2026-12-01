@@ -20,7 +20,7 @@ import './styles.css';
 // ?item=<name>,<name> shows a fixed few, which is handy for screenshots.
 // ?example=app is the sample staff app (src/example-app), full screen;
 // ?example=login is its sample sign-in page; ?example=portal a town's public portal;
-// ?example=portal (or portal-b) is its Version B, ?example=portal-a the saved Version A.
+// ?example=portal (or portal-a) is its Version A, the one in use; ?example=portal-b the saved Version B.
 const { categories, items } = catalog;
 type Item = (typeof items)[number];
 
@@ -212,9 +212,9 @@ createRoot(document.getElementById('root')!).render(
       <ExampleApp />
     ) : example === 'login' ? (
       <SampleLogin />
-    ) : example === 'portal' || example === 'portal-b' ? (
+    ) : example === 'portal-b' ? (
       <SamplePortal />
-    ) : example === 'portal-a' ? (
+    ) : example === 'portal' || example === 'portal-a' ? (
       <SamplePortalA />
     ) : (
       <Preview />
