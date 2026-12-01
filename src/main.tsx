@@ -7,7 +7,6 @@ import catalog from '@/docs/items.generated.json';
 import { cn } from '@/lib/utils';
 import { ExampleApp } from './example-app/app';
 import { SampleLogin } from './example-app/login';
-import { SamplePortal } from './example-app/portal';
 import { SamplePortalA } from './example-app/portal-a';
 import logo from '../assets/govwell-logo.svg?raw';
 import './styles.css';
@@ -20,7 +19,8 @@ import './styles.css';
 // ?item=<name>,<name> shows a fixed few, which is handy for screenshots.
 // ?example=app is the sample staff app (src/example-app), full screen;
 // ?example=login is its sample sign-in page; ?example=portal a town's public portal;
-// ?example=portal (or portal-a) is its Version A, the one in use; ?example=portal-b the saved Version B.
+// ?example=portal (or portal-a) is its Version A. Version B (example-app/portal.tsx) is kept
+// in the repo but not published: it has no route.
 const { categories, items } = catalog;
 type Item = (typeof items)[number];
 
@@ -212,8 +212,6 @@ createRoot(document.getElementById('root')!).render(
       <ExampleApp />
     ) : example === 'login' ? (
       <SampleLogin />
-    ) : example === 'portal-b' ? (
-      <SamplePortal />
     ) : example === 'portal' || example === 'portal-a' ? (
       <SamplePortalA />
     ) : (

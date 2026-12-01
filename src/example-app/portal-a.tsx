@@ -19,8 +19,8 @@ import {
 
 // Version A of the sample public portal, the one in use: the card holds the
 // town's name and the question box, and Online Services follows below the
-// hero. Open it with ?example=portal or ?example=portal-a; Version B, saved
-// for comparison, is in portal.tsx (?example=portal-b).
+// hero. Open it with ?example=portal or ?example=portal-a; Version B is kept,
+// unpublished, in portal.tsx.
 //
 // A sample of a town's public portal on GovWell, laid out like a live one: a
 // Slate header with the town's name and Sign in, a hero with the town's AI
