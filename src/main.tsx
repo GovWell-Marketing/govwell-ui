@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { ExampleApp } from './example-app/app';
 import { SampleLogin } from './example-app/login';
 import { SamplePortal } from './example-app/portal';
+import { SamplePortalA } from './example-app/portal-a';
 import logo from '../assets/govwell-logo.svg?raw';
 import './styles.css';
 
@@ -18,7 +19,8 @@ import './styles.css';
 //   #/<name>           one item
 // ?item=<name>,<name> shows a fixed few, which is handy for screenshots.
 // ?example=app is the sample staff app (src/example-app), full screen;
-// ?example=login is its sample sign-in page; ?example=portal a town's public portal.
+// ?example=login is its sample sign-in page; ?example=portal a town's public portal;
+// ?example=portal (or portal-b) is its Version B, ?example=portal-a the saved Version A.
 const { categories, items } = catalog;
 type Item = (typeof items)[number];
 
@@ -206,6 +208,16 @@ const example = new URLSearchParams(location.search).get('example');
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {example === 'app' ? <ExampleApp /> : example === 'login' ? <SampleLogin /> : example === 'portal' ? <SamplePortal /> : <Preview />}
+    {example === 'app' ? (
+      <ExampleApp />
+    ) : example === 'login' ? (
+      <SampleLogin />
+    ) : example === 'portal' || example === 'portal-b' ? (
+      <SamplePortal />
+    ) : example === 'portal-a' ? (
+      <SamplePortalA />
+    ) : (
+      <Preview />
+    )}
   </StrictMode>,
 );

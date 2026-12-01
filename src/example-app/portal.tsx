@@ -17,6 +17,11 @@ import {
   SendIcon,
 } from './icons';
 
+// Version B of the sample public portal (the current one): the town's name
+// over two columns, services on the left and the question box on the right.
+// Open it with ?example=portal or ?example=portal-b; Version A, saved for
+// comparison, is in portal-a.tsx (?example=portal-a).
+//
 // A sample of a town's public portal on GovWell, laid out like a live one: a
 // Slate header with the town's name and Sign in, a hero with the town's AI
 // ("What can we help with?") over an aerial photo of the town, the online services
@@ -75,20 +80,11 @@ export function SamplePortal() {
   const [question, setQuestion] = useState('');
   const [language, setLanguage] = useState<'en' | 'es'>('en');
   const [note, setNote] = useState<string | null>(null);
-  // the card starts folded to the town's name and the question box, and opens
-  // (heading, suggestions, languages) once you click or tab into the box
+  // the card starts folded to the town's name and logo, "What can we help
+  // with?" and the question box, and opens (suggestions, languages) once you
+  // click or tab into the box
   const [open, setOpen] = useState(false);
-  // the card hangs from the photo's bottom edge by its middle: the space above it
-  // is the photo's height less half the card's, measured as the card grows
   const card = useRef<HTMLFormElement>(null);
-  const [cardHalf, setCardHalf] = useState(180);
-  useEffect(() => {
-    const el = card.current;
-    if (!el || typeof ResizeObserver === 'undefined') return;
-    const measure = new ResizeObserver(() => setCardHalf(el.offsetHeight / 2));
-    measure.observe(el);
-    return () => measure.disconnect();
-  }, []);
   // it folds again when you leave the card with the box empty: a click
   // anywhere outside it, or focus moving to something outside it. (Not on blur alone: Safari doesn't
   // focus a button you click, so a blur would fold away the suggestion you're
@@ -140,13 +136,11 @@ export function SamplePortal() {
       </header>
 
       <main className="flex-1">
-        {/* the hero: an aerial photo of Twinsburg (--photo tall) with the ask card
-            hung from its bottom edge by the card's middle */}
-        <section
-          aria-labelledby={`${id}-ask`}
-          className="relative isolate px-4 [--photo:22rem] md:[--photo:30rem]"
-          style={{ paddingTop: `max(1rem, calc(var(--photo) - ${cardHalf}px))` }}
-        >
+        {/* the hero: an aerial photo of Twinsburg across the top, and the card,
+            which starts 6rem down (8rem from md up), clear of Sign in */}
+        <section aria-labelledby={`${id}-ask`} className="relative isolate px-4 pt-24 pb-12 [--photo:22rem] md:pt-32 md:[--photo:30rem]">
+          {/* the photo: a band across the top of the hero, 22rem tall (30rem
+              from md up), with the card hanging over its bottom edge */}
           <div className="absolute inset-x-0 top-0 -z-10 h-(--photo) overflow-hidden bg-muted">
             {/* decorative, so no alt text */}
             <img src={`${import.meta.env.BASE_URL}sample/twinsburg-aerial.jpg`} alt="" className="size-full object-cover object-top" />
@@ -161,24 +155,21 @@ export function SamplePortal() {
               Powered by <GovWellLogo title="GovWell" className="h-4 text-soft-white" />
             </p>
           </div>
-          {/* as wide as the Online Services grid below (64rem less its 1.5rem gutters) */}
+          {/* 64rem less 1.5rem gutters either side */}
           <div className="relative mx-auto max-w-[calc(64rem-3rem)]">
-            {/* the card, taller than before: the page title at the top in black, then
-                (after 2.5rem of room) the question, suggestions and languages */}
+            {/* the card: the page title at the top in black, then (2.5rem apart)
+                the online services and the question, suggestions and languages */}
             <form
               ref={card}
               onSubmit={submit}
-              className="flex flex-col gap-10 bg-card px-6 py-8 text-card-foreground shadow-lg md:px-10 md:py-12"
+              className="flex flex-col gap-10 rounded-[6px] bg-card px-6 py-8 text-card-foreground shadow-lg md:px-10 md:py-12"
             >
               {/* the title, with the city's script wordmark (black SVG)
                   at the right, centred on the title's line; from md up, where
                   there's room beside it */}
               <div className="flex items-center justify-between gap-6">
-                <h1 className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="text-4xl leading-tight font-normal tracking-tight md:text-5xl">
-                    {CITY.name}, {CITY.state}
-                  </span>
-                  <span className="text-lg font-light text-muted-foreground">Public Portal</span>
+                <h1 className="text-4xl leading-tight font-normal tracking-tight md:text-5xl">
+                  {CITY.name}, {CITY.state}
                 </h1>
                 {/* any town's logo fits a 160 × 160px box, at its own shape: a wide
                     wordmark meets the width, a tall seal the height */}
@@ -188,100 +179,114 @@ export function SamplePortal() {
                   className="hidden h-auto max-h-40 w-auto max-w-40 shrink-0 object-contain md:block"
                 />
               </div>
-              <div className="flex flex-col gap-4">
-                <div id={`${id}-intro`} hidden={!open} className="flex flex-col gap-1">
-                  <h2 id={`${id}-ask`} className="text-2xl leading-tight font-normal tracking-tight">
-                    What can we help with?
+              {/* under the title, two columns from md up: the town's online
+                  services on the left, the question box on the right. On a
+                  phone they stack, the question box first */}
+              <div className="grid gap-10 md:grid-cols-2 md:gap-12">
+                <section aria-labelledby={`${id}-services`} className="flex flex-col gap-6">
+                  <h2 id={`${id}-services`} className="text-2xl font-normal tracking-tight">
+                    Online Services
                   </h2>
-                  <p className="text-sm text-muted-foreground">Get instant answers from {town} AI</p>
-                </div>
-                <div className="flex items-center gap-2 border border-input bg-background pr-2 focus-within:border-foreground hover:border-foreground">
-                  <label htmlFor={`${id}-question`} className="sr-only">
-                    Your question
-                  </label>
-                  <input
-                    id={`${id}-question`}
-                    value={question}
-                    onChange={(e) => setQuestion(e.target.value)}
-                    onFocus={() => setOpen(true)}
-                    placeholder={open ? 'Type here or select below…' : 'Type your question…'}
-                    className="h-11 min-w-0 flex-1 bg-transparent px-4 text-base font-light outline-none placeholder:text-muted-foreground"
-                  />
-                  <Button type="submit" size="icon-xs" aria-label="Ask" disabled={!question.trim()}>
-                    <SendIcon />
-                  </Button>
-                </div>
-                <div id={`${id}-more`} hidden={!open} className="flex flex-col gap-4">
-                  <div className="flex flex-wrap gap-2">
-                    {PROMPTS.map((p) => (
-                      <Button
-                        key={p}
-                        type="button"
-                        variant="outline"
-                        size="xs"
-                        // a light Ash edge at rest; on hover a Gold Standard fill with
-                        // no edge, lifted by a soft shadow
-                        className="border-border transition-[color,background-color,border-color,box-shadow] hover:border-transparent hover:shadow-[0_4px_12px_rgb(18_18_18/0.18)]"
-                        onClick={() => ask(p)}
-                      >
-                        {p}
-                      </Button>
+                  <ul className="flex flex-col gap-3">
+                    {SERVICES.map((s) => (
+                      <li key={s.title}>
+                        <a
+                          href={`#${s.title}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            notHere(s.title);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className="group flex flex-col rounded-[6px] border border-border bg-card px-5 py-4 text-card-foreground transition-[box-shadow,border-color,scale] duration-150 ease-out outline-none hover:scale-[1.02] hover:border-transparent hover:shadow-[0_0_10px_rgb(0_0_0/0.15)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring"
+                        >
+                          <span className="flex items-center gap-3 text-lg font-normal [&_svg]:size-5 [&_svg]:shrink-0">
+                            {s.icon}
+                            {s.title}
+                          </span>
+                          {/* just the title at rest; the description opens under it on
+                            hover or keyboard focus (always open on touch screens,
+                            which can't hover). A 0fr → 1fr row, so it eases to its
+                            own height */}
+                          <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-rows-[1fr]">
+                            <span className="overflow-hidden">
+                              <span className="block pt-2 pl-8 text-sm text-muted-foreground">{s.description}</span>
+                            </span>
+                          </span>
+                        </a>
+                      </li>
                     ))}
+                  </ul>
+                </section>
+                <div className="flex flex-col gap-4 self-start max-md:order-first">
+                  <div className="flex flex-col gap-1">
+                    <h2 id={`${id}-ask`} className="text-2xl leading-tight font-normal tracking-tight">
+                      What can we help with?
+                    </h2>
+                    <p className="text-sm text-muted-foreground">Get instant answers from {town} AI</p>
                   </div>
-                  <div className="flex items-center justify-end gap-3">
-                    <SegmentedControl
-                      aria-label="Language"
-                      value={language}
-                      onValueChange={setLanguage}
-                      variant="underline"
-                      size="sm"
-                      fitContent
-                    >
-                      <SegmentedControlItem value="en">English</SegmentedControlItem>
-                      <SegmentedControlItem value="es" lang="es">
-                        Español
-                      </SegmentedControlItem>
-                    </SegmentedControl>
-                    <Button type="button" variant="ghost" size="xs" aria-label="More languages" onClick={() => notHere('More languages')}>
-                      <LanguageIcon className="size-4" /> <ChevronDown />
+                  {/* an Ash edge at rest, like the service tiles and suggestions; black on hover and while typing */}
+                  <div className="flex items-center gap-2 rounded-[6px] border border-border bg-background pr-2 focus-within:border-foreground hover:border-foreground">
+                    <label htmlFor={`${id}-question`} className="sr-only">
+                      Your question
+                    </label>
+                    <input
+                      id={`${id}-question`}
+                      value={question}
+                      onChange={(e) => setQuestion(e.target.value)}
+                      onFocus={() => setOpen(true)}
+                      placeholder={open ? 'Type here or select below…' : 'Type your question…'}
+                      className="h-11 min-w-0 flex-1 bg-transparent px-4 text-base font-light outline-none placeholder:text-muted-foreground"
+                    />
+                    <Button type="submit" size="icon-xs" aria-label="Ask" disabled={!question.trim()}>
+                      <SendIcon />
                     </Button>
                   </div>
+                  <div id={`${id}-more`} hidden={!open} className="flex flex-col gap-4">
+                    <div className="flex flex-wrap gap-2">
+                      {PROMPTS.map((p) => (
+                        <Button
+                          key={p}
+                          type="button"
+                          variant="outline"
+                          size="xs"
+                          // a light Ash edge at rest; on hover a Gold Standard fill with
+                          // no edge, lifted by a soft shadow
+                          className="border-border transition-[color,background-color,border-color,box-shadow] hover:border-transparent hover:shadow-[0_4px_12px_rgb(18_18_18/0.18)]"
+                          onClick={() => ask(p)}
+                        >
+                          {p}
+                        </Button>
+                      ))}
+                    </div>
+                    {/* level with the question box's left edge: English has no side padding */}
+                    <div className="flex items-center gap-3">
+                      <SegmentedControl
+                        aria-label="Language"
+                        value={language}
+                        onValueChange={setLanguage}
+                        variant="underline"
+                        size="sm"
+                        fitContent
+                      >
+                        <SegmentedControlItem value="en">English</SegmentedControlItem>
+                        <SegmentedControlItem value="es" lang="es">
+                          Español
+                        </SegmentedControlItem>
+                      </SegmentedControl>
+                      <Button type="button" variant="ghost" size="xs" aria-label="More languages" onClick={() => notHere('More languages')}>
+                        <LanguageIcon className="size-4" /> <ChevronDown />
+                      </Button>
+                    </div>
+                  </div>
+                  {note && (
+                    <p role="status" className="rounded-[6px] bg-sky-tint px-4 py-3 text-sm text-tint-foreground">
+                      {note}
+                    </p>
+                  )}
                 </div>
-                {note && (
-                  <p role="status" className="bg-sky-tint px-4 py-3 text-sm text-tint-foreground">
-                    {note}
-                  </p>
-                )}
               </div>
             </form>
           </div>
-        </section>
-
-        <section aria-labelledby={`${id}-services`} className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-12 md:px-6">
-          <h2 id={`${id}-services`} className="text-2xl font-normal tracking-tight">
-            Online Services
-          </h2>
-          <ul className="grid gap-4 md:grid-cols-2">
-            {SERVICES.map((s) => (
-              <li key={s.title}>
-                <a
-                  href={`#${s.title}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    notHere(s.title);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="flex h-full flex-col gap-2 border border-border bg-card p-5 text-card-foreground transition-[box-shadow,border-color,scale] duration-150 ease-out outline-none hover:scale-[1.02] hover:border-transparent hover:shadow-[0_0_10px_rgb(0_0_0/0.15)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring"
-                >
-                  <span className="flex items-center gap-3 text-lg font-normal [&_svg]:size-5 [&_svg]:shrink-0">
-                    {s.icon}
-                    {s.title}
-                  </span>
-                  <span className="pl-8 text-sm text-muted-foreground">{s.description}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </section>
       </main>
 

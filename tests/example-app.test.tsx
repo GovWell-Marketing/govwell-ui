@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { ExampleApp } from '@/docs/example-app/app';
 import { SampleLogin } from '@/docs/example-app/login';
 import { SamplePortal } from '@/docs/example-app/portal';
+import { SamplePortalA } from '@/docs/example-app/portal-a';
 import { RECORDS, recordsOfType } from '@/docs/example-app/data';
 
 // jsdom has no ResizeObserver (cmdk and recharts measure with one) or scrollIntoView
@@ -185,6 +186,18 @@ describe('sample community portal', () => {
     // and folds again when you click away with the box empty
     await userEvent.click(screen.getByRole('heading', { level: 1 }).closest('section')!.nextElementSibling!);
     expect(screen.queryByRole('button', { name: 'Look up a record' })).toBeNull();
+  });
+});
+
+describe('sample portal, Version A', () => {
+  it('lists the online services below the card with the question box', () => {
+    render(<SamplePortalA />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('City of Twinsburg, OH');
+    const services = screen.getByRole('heading', { level: 2, name: 'Online Services' });
+    const ask = screen.getByRole('heading', { level: 2, name: 'What can we help with?' });
+    expect(ask.compareDocumentPosition(services) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'Your question' }).closest('form')).not.toContainElement(services);
+    expect(screen.getByRole('link', { name: /^Building Permits/ })).toBeInTheDocument();
   });
 });
 
