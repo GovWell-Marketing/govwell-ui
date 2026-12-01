@@ -199,6 +199,15 @@ describe('sample portal, Version A', () => {
     expect(screen.getByRole('textbox', { name: 'Your question' }).closest('form')).not.toContainElement(services);
     expect(screen.getByRole('link', { name: /^Building Permits/ })).toBeInTheDocument();
   });
+
+  it('opens the suggestions when you click into the question box, and folds them away again', async () => {
+    render(<SamplePortalA />);
+    expect(screen.queryByRole('button', { name: 'Look up a record' })).toBeNull();
+    await userEvent.click(screen.getByRole('textbox', { name: 'Your question' }));
+    expect(screen.getByRole('button', { name: 'Look up a record' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('heading', { level: 2, name: 'Online Services' }));
+    expect(screen.queryByRole('button', { name: 'Look up a record' })).toBeNull();
+  });
 });
 
 describe('permits map', () => {

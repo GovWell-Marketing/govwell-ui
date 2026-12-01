@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowLeft, ChevronDown, User } from 'lucide-react';
 
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -80,6 +80,27 @@ export function SamplePortalA() {
   const [question, setQuestion] = useState('');
   const [language, setLanguage] = useState<'en' | 'es'>('en');
   const [note, setNote] = useState<string | null>(null);
+  // the card starts folded to the town's name and logo, "What can we help
+  // with?" and the question box, and opens (suggestions, languages) once you
+  // click or tab into the box
+  const [open, setOpen] = useState(false);
+  const card = useRef<HTMLFormElement>(null);
+  // it folds again when you leave the card with the box empty: a click
+  // anywhere outside it, or focus moving to something outside it. (Not on
+  // blur alone: Safari doesn't focus a button you click, so a blur would fold
+  // away the suggestion you're clicking before the click lands.)
+  useEffect(() => {
+    if (!open || question.trim()) return;
+    const away = (e: Event) => {
+      if (!card.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('focusin', away);
+    return () => {
+      document.removeEventListener('pointerdown', away);
+      document.removeEventListener('focusin', away);
+    };
+  }, [open, question]);
   const town = CITY.short;
 
   const ask = (text: string) => {
@@ -120,9 +141,10 @@ export function SamplePortalA() {
         <section aria-labelledby={`${id}-ask`} className="relative isolate px-4 pt-20 pb-12">
           {/* the photo fills the hero, behind the card. It's cropped to a fixed
               frame (50rem tall, 42rem from md up: taller than the hero with the
-              card with a reply showing), not to the hero itself, so a reply
-              note only shows more of the same picture instead of
-              re-cropping it; the hero clips what's below */}
+              card open and a reply showing), not to the hero itself, so opening
+              or folding the card only shows more or less of the same picture,
+              in the same place, instead of re-cropping it; the hero clips
+              what's below */}
           <div className="absolute inset-0 -z-10 overflow-hidden bg-muted">
             {/* decorative, so no alt text */}
             <img
@@ -145,7 +167,11 @@ export function SamplePortalA() {
           <div className="relative mx-auto max-w-[calc(64rem-3rem)]">
             {/* the card: the page title at the top in black, then (2.5rem apart)
                 the question, suggestions and languages */}
-            <form onSubmit={submit} className="flex flex-col gap-10 bg-card px-6 py-8 text-card-foreground shadow-lg md:px-10 md:py-12">
+            <form
+              ref={card}
+              onSubmit={submit}
+              className="flex flex-col gap-10 bg-card px-6 py-8 text-card-foreground shadow-lg md:px-10 md:py-12"
+            >
               {/* the title, with the city's script wordmark (black SVG)
                   at the right, centred on the title's line; from md up, where
                   there's room beside it */}
@@ -176,15 +202,15 @@ export function SamplePortalA() {
                     id={`${id}-question`}
                     value={question}
                     onChange={(e) => setQuestion(e.target.value)}
-                    placeholder="Type here or select below…"
+                    onFocus={() => setOpen(true)}
+                    placeholder={open ? 'Type here or select below…' : 'Type your question…'}
                     className="h-11 min-w-0 flex-1 bg-transparent px-4 text-base font-light outline-none placeholder:text-muted-foreground"
                   />
                   <Button type="submit" size="icon-xs" aria-label="Ask" disabled={!question.trim()}>
                     <SendIcon />
                   </Button>
                 </div>
-                {/* always open in this version: the suggestions and languages under the box */}
-                <div className="flex flex-col gap-4">
+                <div id={`${id}-more`} hidden={!open} className="flex flex-col gap-4">
                   <div className="flex flex-wrap gap-2">
                     {PROMPTS.map((p) => (
                       <Button
