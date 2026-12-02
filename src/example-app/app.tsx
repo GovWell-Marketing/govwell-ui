@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Landmark, LogIn, MessagesSquare, Shapes } from 'lucide-react';
+import { FileBadge, Landmark, LogIn, MessagesSquare, Shapes } from 'lucide-react';
 
 import { Toaster } from '@/components/ui/sonner';
 
@@ -19,6 +19,7 @@ import {
   TasksIcon,
 } from './icons';
 import { RECORD_TYPES, recordsOfType } from './data';
+import { SamplePermitPage } from './sample-permit';
 import { CalendarPage, InsightsPage, PlaceholderPage, RecordPage, RecordsPage } from './pages';
 import { SearchDialog } from './search';
 import { Shell, type NavGroup } from './shell';
@@ -33,6 +34,8 @@ const NAV: NavGroup[] = [
   // leaves the app for a town's public portal
   { label: 'Sample Portal', icon: Landmark, href: '?example=portal' },
   { label: 'Sample AI Chat', icon: MessagesSquare, href: '#/chat' },
+  // a residential building permit, laid out like the real record page
+  { label: 'Sample Building Permit', icon: FileBadge, href: '#/sample-permit' },
   // leaves the app for the sample sign-in page
   { label: 'Sample Log In', icon: LogIn, href: '?example=login' },
   // every icon swapped in the sample, before and after
@@ -109,6 +112,7 @@ function page(path: string): ReactNode {
   if (parts[0] === 'calendar') return <CalendarPage />;
   if (parts[0] === 'chat') return <ChatPage />;
   if (parts[0] === 'icons') return <IconMappingPage />;
+  if (parts[0] === 'sample-permit') return <SamplePermitPage />;
   if (parts[0] === 'records' && parts[1] && RECORD_TYPES.some((t) => t.id === parts[1])) {
     if (parts.length === 2) return <RecordsPage typeId={parts[1]} />;
     if (parts.length === 3 && parts[2]!.includes('-2026-')) return <RecordPage id={parts[2]!} />;

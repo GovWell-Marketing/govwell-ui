@@ -210,6 +210,29 @@ describe('sample portal, Version A', () => {
   });
 });
 
+describe('sample building permit', () => {
+  it('is in the sidebar and shows the permit, its applicant and workflow', () => {
+    goTo('#/sample-permit');
+    render(<ExampleApp />);
+    expect(screen.getByRole('link', { name: 'Sample Building Permit' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Residential Building Permit #BLD-26-0142');
+    expect(screen.getByText('Daniel Okafor')).toBeInTheDocument();
+    expect(screen.getByRole('complementary', { name: 'Workflow' })).toHaveTextContent('Waiting for applicant to update application.');
+  });
+
+  it('switches tabs from its buttons and moves the plan review on', async () => {
+    goTo('#/sample-permit');
+    render(<ExampleApp />);
+    await userEvent.click(screen.getByRole('button', { name: 'View all units' }));
+    expect(screen.getByRole('tab', { name: /^Units/ })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'Go to Inspections tab' }));
+    expect(screen.getByRole('tab', { name: 'Inspections' })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'Create new plan set' }));
+    expect(screen.getByRole('complementary', { name: 'Workflow' })).toHaveTextContent('Waiting on staff to review the new plan set.');
+    expect(screen.getByRole('button', { name: 'Plan set created' })).toBeDisabled();
+  });
+});
+
 describe('permits map', () => {
   it('maps Building Permits’ list, follows its search, and folds away', async () => {
     goTo('#/records/building');
