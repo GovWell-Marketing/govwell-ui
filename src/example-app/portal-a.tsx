@@ -288,10 +288,12 @@ export function SamplePortalA() {
       <footer className="bg-slate px-4 py-12 font-sans text-soft-white md:px-6 md:py-16">
         <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
           {/* both columns' first lines are trimmed to their capitals' tops, so
-              "Questions?" and "Reach out to our team." start level */}
+              "Questions?" and the line beside it start level */}
           <h2 className="text-4xl leading-tight font-normal tracking-tight [text-box:trim-start_cap_alphabetic] md:text-5xl">Questions?</h2>
           <div className="flex flex-col gap-6 text-sm font-light">
-            <p className="text-base [text-box:trim-start_cap_alphabetic]">Reach out to our team.</p>
+            <p className="text-base [text-box:trim-start_cap_alphabetic]">
+              Our staff is here to help. Contact us 9:00AM-5:00PM Monday-Friday.
+            </p>
             <div className="grid gap-6 sm:grid-cols-2">
               {CONTACTS.map((c) => (
                 <div key={c.team} className="flex flex-col gap-1">
