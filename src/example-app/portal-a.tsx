@@ -292,7 +292,7 @@ export function SamplePortalA() {
           <h2 className="text-4xl leading-tight font-normal tracking-tight [text-box:trim-start_cap_alphabetic] md:text-5xl">Questions?</h2>
           <div className="flex flex-col gap-6 text-sm font-light">
             <p className="text-base [text-box:trim-start_cap_alphabetic]">
-              Our staff is here to help. Contact us 9:00AM-5:00PM Monday-Friday.
+              Our staff is here to help. Contact us 9:00 AM–5:00 PM, Monday–Friday.
             </p>
             <div className="grid gap-6 sm:grid-cols-2">
               {CONTACTS.map((c) => (
