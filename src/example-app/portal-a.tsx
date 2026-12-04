@@ -152,16 +152,12 @@ export function SamplePortalA() {
               alt=""
               className="absolute inset-x-0 top-0 h-[50rem] w-full object-cover object-top md:h-[42rem]"
             />
-            {/* a fade down from the top edge, behind Sign in and "Powered by GovWell",
+            {/* a fade down from the top edge, behind Sign in,
                 clear by 8rem, light enough for the treetops to show through */}
             <div
               aria-hidden
               className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-soft-black/50 via-soft-black/20 via-50% to-transparent"
             />
-            {/* in the photo's top-left corner, level with Sign in, white, in GT Standard */}
-            <p className="absolute top-0 left-4 flex h-16 items-center gap-2 font-sans text-xs font-light text-soft-white md:left-6">
-              Powered by <GovWellLogo title="GovWell" className="h-4 text-soft-white" />
-            </p>
           </div>
           {/* as wide as the Online Services grid below (64rem less its 1.5rem gutters) */}
           <div className="relative mx-auto max-w-[calc(64rem-3rem)]">
@@ -257,9 +253,18 @@ export function SamplePortalA() {
         </section>
 
         <section aria-labelledby={`${id}-services`} className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-12 md:px-6">
-          <h2 id={`${id}-services`} className="text-2xl font-normal tracking-tight">
-            Online Services
-          </h2>
+          {/* "Powered by GovWell" on the heading's line, at the right, in Concrete.
+              13px words, and a logo 0.78em tall, a little above their capitals
+              (0.7em): at cap height it reads smaller than the light text
+              beside it, so this matches them by eye */}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h2 id={`${id}-services`} className="text-2xl font-normal tracking-tight">
+              Online Services
+            </h2>
+            <p className="flex items-baseline gap-1 text-[13px] font-light text-concrete">
+              Powered by <GovWellLogo title="GovWell" className="h-[0.78em] self-baseline" />
+            </p>
+          </div>
           <ul className="grid gap-4 md:grid-cols-2">
             {SERVICES.map((s) => (
               <li key={s.title}>
