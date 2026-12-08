@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState, type ComponentType, type ReactNode } from 'react';
-import { ArrowLeft, ChevronRight, Menu, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { FlagMark, GovWellLogo } from '@/components/ui/flag-mark';
@@ -9,7 +9,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { cn } from '@/lib/utils';
 
 import { ME, TOWN } from './data';
-import { AssistantIcon, HelpIcon, SettingsIcon } from './icons';
+import { AssistantIcon, HelpIcon, SearchIcon, SettingsIcon } from './icons';
 
 // The staff app's frame, laid out like GovWell's app today (SidebarLayout):
 // a 230px sidebar standing on a Slate ground — logo and collapse button,
@@ -198,7 +198,7 @@ function Sidebar({ nav, path, collapsed, onToggle, onSearch, onAssistant }: Side
               ring,
             )}
           >
-            <Search className="size-4 shrink-0" />
+            <SearchIcon className="size-4 shrink-0" />
             {!collapsed && (
               <>
                 <span className="flex-1 text-left">Search</span>
