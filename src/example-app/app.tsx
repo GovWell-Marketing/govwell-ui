@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { FileBadge, Landmark, LogIn, MessagesSquare, Shapes } from 'lucide-react';
+import { FileBadge, Landmark, LogIn, Shapes } from 'lucide-react';
 
 import { Toaster } from '@/components/ui/sonner';
 
@@ -7,6 +7,7 @@ import { Assistant } from './assistant';
 import { ChatPage } from './chat';
 import { IconMappingPage } from './icon-mapping';
 import {
+  AiChatIcon,
   CodeEnforcementIcon,
   ContactsIcon,
   InsightsIcon,
@@ -33,7 +34,7 @@ const NAV: NavGroup[] = [
   // the demo pages, set apart from the app's own sections by a rule
   // leaves the app for a town's public portal
   { label: 'Sample Portal', icon: Landmark, href: '?example=portal' },
-  { label: 'Sample AI Chat', icon: MessagesSquare, href: '#/chat' },
+  { label: 'Sample AI Chat', icon: AiChatIcon, href: '#/chat' },
   // a residential building permit, laid out like the real record page
   { label: 'Sample Building Permit', icon: FileBadge, href: '#/sample-permit' },
   // leaves the app for the sample sign-in page
