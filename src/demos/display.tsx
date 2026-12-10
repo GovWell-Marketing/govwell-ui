@@ -39,6 +39,7 @@ import {
 } from '@/components/ui/pagination';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
+import { ErrorMark } from '@/components/ui/error-mark';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 function BreadcrumbDemo() {
@@ -254,6 +255,41 @@ function SpinnerDemo() {
   );
 }
 
+function ErrorMarkDemo() {
+  // the spinner beside its two unhappy siblings, drawing the logomark at the
+  // same scale and on the same baseline. The error marks' frame is wider
+  // (-13.5 to 162 across, -12 to 110 down, for the tipping flag) than the
+  // spinner's (0 to 149, -10.4 to 108), so they're set wider in proportion
+  // and nudged left and down by their extra margins.
+  const scale = 80 / 149; // px per unit: the spinner at w-20
+  return (
+    <div className="flex flex-wrap items-start gap-10">
+      {(
+        [
+          ['Loading', <Spinner key="spinner" className="h-auto w-20" />],
+          ...(['not-found', 'error'] as const).map(
+            (variant) =>
+              [
+                variant === 'not-found' ? 'Not found' : 'Something went wrong',
+                <ErrorMark
+                  key={variant}
+                  variant={variant}
+                  style={{ width: 175.5 * scale, marginLeft: -13.5 * scale, marginBottom: -(110 - 107.9) * scale }}
+                />,
+              ] as const,
+          ),
+        ] as const
+      ).map(([label, mark]) => (
+        <figure key={label} className="flex flex-col gap-3">
+          {/* every mark stands on the same floor: the bottom of its square */}
+          <div className="flex h-16 items-end">{mark}</div>
+          <figcaption className="text-sm text-muted-foreground">{label}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 function EmptyDemo() {
   return (
     <Empty className="max-w-lg">
@@ -404,6 +440,7 @@ export const DISPLAY_DEMOS: Record<string, () => ReactNode> = {
   kbd: KbdDemo,
   skeleton: SkeletonDemo,
   spinner: SpinnerDemo,
+  'error-mark': ErrorMarkDemo,
   empty: EmptyDemo,
   item: ItemDemo,
   avatar: AvatarDemo,
