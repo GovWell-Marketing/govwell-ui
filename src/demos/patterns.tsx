@@ -147,7 +147,7 @@ function ErrorPageDemo() {
       </ToggleGroup>
       <div className="border border-border">
         {variant === 'error' ? (
-          <ErrorPage error={error} reference="req_7f3a91c2" onRetry={() => undefined} onBack={() => undefined} homeHref="#/" />
+          <ErrorPage error={error} reference="req_7f3a91c2" onRetry={() => undefined} homeHref="#/" />
         ) : (
           <ErrorPage variant="not-found" homeHref="#/" homeLabel="Go to Applications" />
         )}

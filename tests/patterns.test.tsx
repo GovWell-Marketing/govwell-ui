@@ -178,10 +178,11 @@ describe('ErrorPage', () => {
   it('has a not-found variant with no details to show', () => {
     render(<ErrorPage variant="not-found" />);
     expect(screen.getByRole('heading', { name: 'We couldn’t find that page' })).toBeInTheDocument();
-    expect(screen.getByText('Not found · 404')).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Technical details' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Go to home' })).toHaveAttribute('href', '/');
+    // the flag tips over on a 404
+    expect(document.querySelector('[data-slot="error-mark"]')).toHaveAttribute('data-variant', 'not-found');
   });
 });
 

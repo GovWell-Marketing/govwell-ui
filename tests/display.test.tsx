@@ -27,6 +27,7 @@ import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empt
 import { Kbd } from '@/components/ui/kbd';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
+import { ErrorMark } from '@/components/ui/error-mark';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 // jsdom has no ResizeObserver; the navigation menu measures its popup with one
@@ -158,6 +159,21 @@ describe('Avatar, Item, Spinner and AspectRatio', () => {
       </Item>,
     );
     expect(screen.getByRole('link', { name: 'Planning & Zoning' })).toHaveAttribute('href', '#planning');
+  });
+
+  it('ErrorMark draws the logomark for a page that went wrong, decorative unless titled', () => {
+    // the error mark's square stays put while its flag tips over
+    const { container, rerender } = render(<ErrorMark variant="error" className="w-20" />);
+    const mark = container.querySelector('[data-slot="error-mark"]')!;
+    expect(mark).toHaveAttribute('aria-hidden', 'true');
+    expect(mark).toHaveAttribute('data-variant', 'error');
+    expect(mark).toHaveClass('w-20');
+    expect(mark.querySelector('path')).toHaveAttribute('d', 'M51.2055 56.608H0V107.887H51.2055V56.608Z');
+    // the not-found mark pixelates away whole, so it draws everything in one moving path
+    rerender(<ErrorMark variant="not-found" title="Page not found" />);
+    const notFound = screen.getByRole('img', { name: 'Page not found' });
+    expect(notFound).toHaveAttribute('data-variant', 'not-found');
+    expect(notFound.querySelectorAll('path')).toHaveLength(1);
   });
 
   it('Spinner announces that something is loading, drawn from the logomark', () => {

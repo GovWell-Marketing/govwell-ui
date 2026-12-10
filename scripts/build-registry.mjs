@@ -396,9 +396,9 @@ const UI = {
   },
   'error-page': {
     description:
-      'What a page shows when it breaks or is not found: a framed status tile, a large title, a way back, and the technical message folded away.',
+      'What a page shows when it breaks or is not found: the GovWell flag pixelating away or tipping over, a large title, a way back, and the technical message folded away, centred.',
     deps: ['lucide-react'],
-    ui: ['button', 'collapsible', 'node-frame'],
+    ui: ['button', 'collapsible', 'error-mark'],
   },
   'event-log': {
     description:
@@ -627,6 +627,11 @@ const UI = {
     description: 'A loading indicator: the GovWell logomark with its flag rippling at 8 frames a second, at icon size or larger.',
     deps: [],
   },
+  'error-mark': {
+    description:
+      'The spinner for pages that went wrong: the GovWell logomark in the same stop motion, pixelating away (not found) or its flag tipping over (error).',
+    deps: [],
+  },
   spotlight: {
     description: 'A Hope ring on a target with a square callout anchored beside it, and a guided tour with Back, Next and Done.',
     deps: ['@base-ui/react', 'class-variance-authority', 'lucide-react'],
@@ -827,7 +832,19 @@ const CATEGORIES = [
   {
     id: 'feedback',
     title: 'Feedback',
-    items: ['alert', 'banner', 'sonner', 'progress', 'spinner', 'skeleton', 'empty', 'query-state', 'busy-hold', 'error-page'],
+    items: [
+      'alert',
+      'banner',
+      'sonner',
+      'progress',
+      'spinner',
+      'error-mark',
+      'skeleton',
+      'empty',
+      'query-state',
+      'busy-hold',
+      'error-page',
+    ],
   },
   {
     id: 'status',
